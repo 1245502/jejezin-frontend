@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JEJEZIN TV - Rede Social</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Login Screen -->
+    <div class="login-screen" id="loginScreen">
+        <div class="login-container">
+            <div class="login-logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="50" cy="50" r="45" stroke="#00ff88" stroke-width="3" fill="none"/>
+                        <path d="M50 20 L50 35" stroke="#00ff88" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M50 65 L50 80" stroke="#00ff88" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M20 50 L35 50" stroke="#00ff88" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M65 50 L80 50" stroke="#00ff88" stroke-width="3" stroke-linecap="round"/>
+                        <circle cx="50" cy="50" r="15" fill="#00ff88"/>
+                    </svg>
+                </div>
+                <h1 class="logo-text">JEJEZIN TV</h1>
+                <p class="logo-tagline">Conecte-se com o mundo</p>
+            </div>
+
+            <div class="login-form">
+                <div class="form-tabs">
+                    <button class="tab-btn active" data-tab="login">Entrar</button>
+                    <button class="tab-btn" data-tab="register">Criar Conta</button>
+                </div>
+
+                <!-- Login Form -->
+                <form class="auth-form" id="loginForm">
+                    <div class="form-group">
+                        <label for="loginEmail">E-mail</label>
+                        <input type="email" id="loginEmail" placeholder="seu@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Senha</label>
+                        <input type="password" id="loginPassword" placeholder="••••••••" required>
+                    </div>
+                    <div class="form-options">
+                        <label class="checkbox">
+                            <input type="checkbox" id="rememberMe">
+                            <span>Lembrar-me</span>
+                        </label>
+                        <a href="#" class="forgot-link">Esqueceu a senha?</a>
+                    </div>
+                    <button type="submit" class="submit-btn">Entrar</button>
+                </form>
+
+                <!-- Register Form -->
+                <form class="auth-form" id="registerForm" style="display: none;">
+                    <div class="form-group">
+                        <label for="registerName">Nome completo</label>
+                        <input type="text" id="registerName" placeholder="Seu nome" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerUsername">Nome de usuário</label>
+                        <input type="text" id="registerUsername" placeholder="@usuario" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerEmail">E-mail</label>
+                        <input type="email" id="registerEmail" placeholder="seu@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerPassword">Senha</label>
+                        <input type="password" id="registerPassword" placeholder="Mínimo 6 caracteres" required minlength="6">
+                    </div>
+                    <div class="form-group">
+                        <label for="registerConfirmPassword">Confirmar senha</label>
+                        <input type="password" id="registerConfirmPassword" placeholder="Repita a senha" required>
+                    </div>
+                    <button type="submit" class="submit-btn">Criar Conta</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App (Hidden by default) -->
+    <div class="app-container" id="appContainer" style="display: none;">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <div class="logo-small">
+                    <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="20" cy="20" r="18" stroke="#00ff88" stroke-width="2" fill="none"/>
+                        <circle cx="20" cy="20" r="6" fill="#00ff88"/>
+                    </svg>
+                    <span>JEJEZIN TV</span>
+                </div>
+                <div class="search-bar">
+                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <circle cx="11" cy="11" r="8"/>
+                        <path d="M21 21l-4.35-4.35"/>
+                    </svg>
+                    <input type="text" id="searchInput" placeholder="Pesquisar usuários...">
+                </div>
+            </div>
+            
+            <nav class="nav">
+                <a href="#" class="nav-link active">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+                    </svg>
+                    <span>Feed</span>
+                </a>
+                <a href="#" class="nav-link">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+                    </svg>
+                    <span>Explorar</span>
+                </a>
+                <a href="#" class="nav-link" onclick="showMessages()">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/>
+                    </svg>
+                    <span>Mensagens</span>
+                </a>
+                <a href="#" class="nav-link">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/>
+                    </svg>
+                    <span>Notificações</span>
+                </a>
+            </nav>
+
+            <div class="header-right">
+                <button class="create-post-btn">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+                    </svg>
+                </button>
+                <div class="user-menu" id="userMenu">
+                    <img src="https://via.placeholder.com/40" alt="Avatar" class="user-avatar">
+                </div>
+                <button class="logout-btn" id="logoutBtn">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Sidebar Left -->
+            <aside class="sidebar-left">
+                <div class="sidebar-menu">
+                    <a href="#" class="menu-item active">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+                        </svg>
+                        <span>Feed</span>
+                    </a>
+                    <a href="#" class="menu-item">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                        </svg>
+                        <span>Perfil</span>
+                    </a>
+                    <a href="#" class="menu-item">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                        </svg>
+                        <span>Sugestões</span>
+                    </a>
+                    <a href="#" class="menu-item">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2z"/>
+                        </svg>
+                        <span>Saved</span>
+                    </a>
+                    <div class="menu-divider"></div>
+                    <a href="#" class="menu-item" onclick="openAccountSettings()">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M19.14 12.94c.04-.31.06-.63.06-.94 0-.31-.02-.63-.06-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/>
+                        </svg>
+                        <span>Configurações</span>
+                    </a>
+                </div>
+            </aside>
+
+            <!-- Feed -->
+            <div class="feed">
+                <!-- Stories -->
+                <div class="stories-container">
+                    <div class="story-item your-story">
+                        <div class="story-avatar">
+                            <img src="https://via.placeholder.com/60" alt="Your story">
+                            <div class="story-add">
+                                <svg viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <span>Seu story</span>
+                    </div>
+                </div>
+
+                <!-- Create Post -->
+                <div class="create-post">
+                    <div class="create-post-header">
+                        <img src="https://via.placeholder.com/40" alt="Avatar" class="user-avatar-small">
+                        <input type="text" class="post-input" placeholder="No que você está pensando?">
+                    </div>
+                    <div class="create-post-actions">
+                        <button class="action-btn">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/>
+                            </svg>
+                            Foto
+                        </button>
+                        <button class="action-btn">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/>
+                            </svg>
+                            Vídeo
+                        </button>
+                        <button class="action-btn">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+                            </svg>
+                            Música
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Posts -->
+                <div class="posts-container" id="postsContainer"></div>
+            </div>
+
+            <!-- Sidebar Right -->
+            <aside class="sidebar-right">
+                <!-- Profile Card -->
+                <div class="profile-card">
+                    <div class="profile-cover">
+                        <img src="https://via.placeholder.com/300x100" alt="Cover">
+                    </div>
+                    <div class="profile-info">
+                        <img src="https://via.placeholder.com/80" alt="Avatar" class="profile-avatar">
+                        <h3 class="profile-name" id="profileName">Seu Nome</h3>
+                        <p class="profile-username" id="profileUsername">@usuario</p>
+                        <p class="profile-bio" id="profileBio">Sua bio aparecerá aqui</p>
+                    </div>
+                    <div class="profile-stats">
+                        <div class="stat-item">
+                            <span class="stat-number" id="postsCount">0</span>
+                            <span class="stat-label">Publicações</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number" id="followersCount">0</span>
+                            <span class="stat-label">Seguidores</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number" id="followingCount">0</span>
+                            <span class="stat-label">Seguindo</span>
+                        </div>
+                    </div>
+                    <button class="edit-profile-btn" id="editProfileBtn">Editar Perfil</button>
+                </div>
+
+                <!-- Suggestions -->
+                <div class="suggestions-widget">
+                    <h3>Sugestões para você</h3>
+                    <div class="suggestions-list" id="suggestionsList"></div>
+                </div>
+            </aside>
+        </main>
+    </div>
+
+    <!-- Edit Profile Modal -->
+    <div class="modal" id="editProfileModal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Editar Perfil</h2>
+                <button class="close-modal" id="closeModal">&times;</button>
+            </div>
+            <form class="edit-profile-form" id="editProfileForm">
+                <div class="form-group">
+                    <label>Foto de Perfil</label>
+                    <div class="upload-area">
+                        <img src="https://via.placeholder.com/100" alt="Avatar" class="preview-avatar" id="avatarPreview">
+                        <input type="file" id="avatarUpload" accept="image/*" class="file-input">
+                        <button type="button" class="upload-btn">Alterar Foto</button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Foto de Capa</label>
+                    <div class="upload-area">
+                        <img src="https://via.placeholder.com/300x100" alt="Cover" class="preview-cover" id="coverPreview">
+                        <input type="file" id="coverUpload" accept="image/*" class="file-input">
+                        <button type="button" class="upload-btn">Alterar Capa</button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="editName">Nome</label>
+                    <input type="text" id="editName" required>
+                </div>
+                <div class="form-group">
+                    <label for="editUsername">Nome de usuário</label>
+                    <input type="text" id="editUsername" required>
+                </div>
+                <div class="form-group">
+                    <label for="editBio">Bio</label>
+                    <textarea id="editBio" rows="3" maxlength="150"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="editPassword">Nova Senha (opcional)</label>
+                    <input type="password" id="editPassword" placeholder="Deixe em branco para manter">
+                </div>
+                <button type="submit" class="submit-btn">Salvar Alterações</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Search Results Modal -->
+    <div class="modal" id="searchModal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Resultados da Pesquisa</h2>
+                <button class="close-modal" id="closeSearchModal">&times;</button>
+            </div>
+            <div class="search-results" id="searchResults"></div>
+        </div>
+    </div>
+
+    <!-- User Profile Modal -->
+    <div class="modal" id="userProfileModal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Perfil do Usuário</h2>
+                <button class="close-modal" id="closeUserProfileModal">&times;</button>
+            </div>
+            <div class="user-profile-content" id="userProfileContent"></div>
+        </div>
+    </div>
+
+    <!-- Account Settings Modal -->
+    <div class="modal" id="accountSettingsModal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Configurações da Conta</h2>
+                <button class="close-modal" id="closeAccountSettingsModal">&times;</button>
+            </div>
+            <div class="account-settings-content">
+                <div class="account-info-section">
+                    <h3>Informações da Conta</h3>
+                    <div class="account-info-item">
+                        <label>Nome:</label>
+                        <span id="accountName"></span>
+                    </div>
+                    <div class="account-info-item">
+                        <label>Username:</label>
+                        <span id="accountUsername"></span>
+                    </div>
+                    <div class="account-info-item">
+                        <label>Email:</label>
+                        <span id="accountEmail"></span>
+                    </div>
+                    <div class="account-info-item">
+                        <label>Senha:</label>
+                        <span id="accountPassword" style="filter: blur(5px); cursor: pointer;" onclick="togglePasswordVisibility()">••••••••</span>
+                    </div>
+                    <div class="account-info-item">
+                        <label>ID da Conta:</label>
+                        <span id="accountId"></span>
+                    </div>
+                    <div class="account-info-item">
+                        <label>Data de Criação:</label>
+                        <span id="accountCreatedAt"></span>
+                    </div>
+                </div>
+                <div class="account-actions">
+                    <button class="edit-profile-btn" onclick="openEditProfileModal()">Editar Perfil</button>
+                    <button class="download-account-btn" onclick="downloadAccountInfo()">Baixar Informações da Conta</button>
+                    <button class="view-all-users-btn" onclick="viewAllUsers()">Ver Todos os Usuários</button>
+                    <button class="delete-account-btn" onclick="deleteAccount()">Excluir Conta</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Messages Modal -->
+    <div class="modal messages-modal" id="messagesModal" style="display: none;">
+        <div class="modal-content messages-content">
+            <div class="modal-header">
+                <h2>Mensagens</h2>
+                <button class="close-modal" id="closeMessagesModal">&times;</button>
+            </div>
+            <div class="messages-container">
+                <div class="conversations-list" id="conversationsList">
+                    <!-- Conversations will be loaded here -->
+                </div>
+                <div class="chat-area" id="chatArea" style="display: none;">
+                    <div class="chat-header" id="chatHeader">
+                        <button class="back-btn" id="backToConversations">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+                            </svg>
+                        </button>
+                        <div class="chat-user-info">
+                            <img src="" alt="" class="chat-user-avatar" id="chatUserAvatar">
+                            <div>
+                                <h4 id="chatUserName">Nome do Usuário</h4>
+                                <span id="chatUserUsername">@usuario</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chat-messages" id="chatMessages">
+                        <!-- Messages will be loaded here -->
+                    </div>
+                    <div class="chat-input-area">
+                        <input type="text" class="chat-input" id="chatInput" placeholder="Digite uma mensagem...">
+                        <button class="send-message-btn" id="sendMessageBtn">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="no-conversation" id="noConversation">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 9h12v2H6V9zm8 5H6v-2h8v2zm4-6H6V6h12v2z"/>
+                    </svg>
+                    <p>Selecione uma conversa para começar</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="api.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
